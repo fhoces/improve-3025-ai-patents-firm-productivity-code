@@ -1,0 +1,2 @@
+improved/test/../code/chain.py:584: RuntimeWarning: invalid value encountered in log
+  return 100 * np.log((gap + delta) / gap)

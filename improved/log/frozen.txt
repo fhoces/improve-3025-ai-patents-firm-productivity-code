@@ -1,0 +1,115 @@
+FROZEN NOTE, study 3025: Marioni, Rincon-Aznar and Venturini (2024), "Productivity performance, distance to frontier
+and AI innovation: Firm-level evidence from Europe", Journal of Economic Behavior and Organization 228, 106762.
+Written before any code was written or run. Clock at the end of this note, from the command `date`.
+
+WHAT THIS BUILD IS
+Route 3 of the round note of 28 December: the key data are private (ORBIS Europe firm accounts, a commercial database;
+the article: "The authors do not have permission to share data"). Code of ours, written from the article and from the
+companion report it cites for data construction (Pompei and Venturini 2022, UNTANGLED deliverable D5.1, Zenodo record
+6457973), from the records the authors describe to the estimate behind Figure 1. Tested on made-up files only.
+Made-up data never give a number of the study. Target level: 4, mark "our code, never run on the authors' data".
+
+MAIN NUMBER (target for whoever later holds the data; it lives in test/ only, never in code/)
+Pooled post-treatment ATT of the LP-DiD event study: 0.567 log points, s.e. 0.253, Obs. 5660 (Table A.8, "Pooled ATT,
+Post-treatment"; text p. 10; Figure 1). Side numbers: pooled pre-treatment 0.057 (0.070), Obs. 4809; single-year
+ATTs of Table A.8. Headline in percent (abstract, p. 10): 6.2 to 17 percent, from footnote 15's conversion
+100 x ln((G + 0.567) / G), with G the mean or median distance to the national or global frontier of the control
+group in Table 1 (mean national 4.896, median national 7.122, mean global 8.825, median global 8.724).
+Match rule (for real data), in full: within 4 percent in levels and the same direction; AND, when the number has one
+or two digits or the band would also pass a wrong variant or "no effect", it must round to the printed digits. Both
+conditions hold together. For 0.567: within 4 percent and rounds to 0.567; its s.e. reported beside it; Obs. 5660
+is the first gate. Agreement between two of our own computations: less than 0.000005 apart.
+
+ALREADY SEEN BEFORE THIS NOTE
+All printed numbers of the article (Table 1, Table A.8, Table A.9, footnote 15), and the score line: footnote 15's
+formula with the printed values gives 11.0 (mean national), 7.7 (median national), 6.2 (mean global), 6.3 (median
+global); the printed 17 comes out only with 3.067, the control group's median MFP in Table 1; footnote 15 itself
+prints 13 where its own steps give 11. No result of our code exists: none can, without the data.
+
+INPUTS EXPECTED (none available; layouts in code/settings.json, column names mapped there)
+1. ORBIS Europe export (July 2021, companion Appendix A), one row per firm, wide by year 2011 to 2019: BvD ID, name,
+   country ISO code, city, postcode, NACE Rev. 2 core code, date of incorporation; per year number of employees,
+   added value, fixed assets, depreciation and amortization, costs of employees (thousand euro); "n.a." for blanks.
+2. OECD REGPAT, release January 2021: applicants file (application id, applicant name, address, city, postal code,
+   country) and classification file (application id, priority year, filing year, CPC symbol); an IPC file optional.
+3. The article's text (Tables A.1 to A.4, AI CPC symbols) and the companion's text (Table A.1, robotics CPC and IPC):
+   read at run time, never typed into code. The additive manufacturing list (Meniere et al. 2017, Figure 1) is printed
+   in neither: an optional user file; without it, firms with such patents are not removed from the control pool.
+4. Eurostat industry price indices 2015 = 100 (value added B1G, gross fixed capital formation P51G), Eurostat SBS
+   employment by country, industry, size class and year (for the weights of Table 1), OECD PPPs for GDP and
+   investment and euro exchange rates, 2015. Public; made-up copies in the same layout for the tests.
+
+CHOICES THE PAPER LEAVES OPEN (switch name = default; place; reason). All in code/settings.json and out/choices.tsv.
+1. ai_cpc_match = exact symbol, spaces removed (Tables A.1 to A.4 list main groups and subgroups separately).
+   Alt: prefix. robot_code_match = prefix (companion Table A.1 lists truncated symbols such as B60W30, Y10S901).
+2. ai_year_field = filing year of the application (p. 8, "first patent filed"). Alt: priority year.
+3. treated = first AI application in 2011 to 2019 and none earlier in REGPAT (p. 8).
+4. link: names harmonised (companion App. A: non-ASCII, punctuation, double spaces, stopwords, legal forms); exact
+   match within country; else 2-gram vectors weighted by inverse frequency, cosine similarity >= 0.75 (normalisation
+   not stated: cosine chosen); then postal code or city must agree when both are present. Left out: the HERE geocoding
+   of missing locations (needs a key) and the manual check of false positives (optional file of rejected pairs).
+   link_file = none (alt: a ready applicant-to-BvD link table).
+5. control pool = ORBIS firms never linked to an AI application and not linked to a robotics or AM application
+   (p. 8); fn 14: matching uses the full pool.
+6. deflators: value added and costs of employees with the industry value-added index, fixed assets and depreciation
+   with the industry GFCF index, by country, NACE 2-digit and year (p. 8). ppp_year = 2015 (constant 2015 prices);
+   a fixed-year PPP factor is common to a country and cancels in the index relative to the industry-by-country mean.
+7. capital = perpetual inventory: K at the first year = real fixed assets; I_t = FA_t - FA_{t-1} + Dep_t (real);
+   delta_t = Dep_t / FA_{t-1}; K_t = (1 - delta_t) K_{t-1} + I_t; a gap in a firm's series restarts at real FA.
+   Alt: K = real fixed assets.
+8. MFP = superlative index (companion eq. 6): ln Y_i - mean ln Y_sc - (1 - s~) (ln K_i - mean ln K_sc)
+   - s~ (ln L_i - mean ln L_sc); Y = real value added, L = employees, s~ = 0.5 (s_i + s_sc); s_i = the firm's mean
+   over its years of costs of employees / value added; s_sc = mean of s_i over firms of the sector-country; means
+   of logs over all firm-years of the sector-country (companion: "averages over time"). Sector = NACE 2-digit.
+9. trimming (p. 8; companion fn 9): (i) before MFP, firm-years with ln Y, ln K or ln L below the 0.5th or above the
+   99.5th percentile, pooled over all firm-years (trim_group = pooled, trim_unit = firm-year; alt: by sector-year,
+   whole firm); (ii) after MFP, firm-years with ln MFP outside the 1st to 99th percentile. trim_growth = off (the
+   companion also trims growth; the article does not). All on the full ORBIS sample, before frontiers and matching.
+10. frontier (p. 8; companion fn 9): per NACE 2-digit and year; global = all countries, national = one country;
+   frontier level = median ln MFP of firms at or above the 95th percentile (companion: "median values for the top
+   5%"). Alt: the 95th percentile, the mean of the top 5%. DTF = frontier - ln MFP, on the full trimmed sample.
+11. age = year - year of incorporation + 1 (ln of zero undefined). Employment = number of employees.
+12. PSM (Eq. 2, p. 5): for each cohort g (first AI year) a probit on the year g-1 cross-section of cohort-g firms (1)
+   and the control pool (0): ln MFP, ln age, ln employment, country and sector dummies (psm_mfp_lag = 0; alts 1, 2,
+   none). Country or sector cells without a treated firm leave the probit (Stata's rule for perfect predictors).
+   Common support: treated firms whose score lies outside the controls' range are dropped. Ten nearest neighbours by
+   absolute score distance, with replacement, ties by a fixed random order (seed 1). Cohort 2011 has no year g-1 in
+   the panel and is not matched. Unmatched treated firms leave the sample. Final sample = matched treated firms and
+   the union of their matched controls (each control once).
+13. LP-DiD (Eq. 3, p. 6; Dube et al. 2023): event at t = g. lpdid horizons h = 0..3 post and -3..-2 pre, h = -1 the
+   reference; the paper's event time = h + 1 (label_shift = 1: Table A.8 prints event time 0 as all zeros). Alt 0.
+   Base: pmd = max, the mean of the firm's ln MFP over all observed years before t (p. 6, "relative to its
+   pre-treatment mean value"); alt pmd = 1, ln MFP at t-1 (Eq. 3 as written). Pre horizons use ln MFP at t-1 as base.
+   Sample at each horizon: newly treated firm-years (t = g) and all years of never-treated control firms
+   (control_group = never). Controls: ln age, ln employment and DTF (dtf_control = national; alt global) at t-1;
+   AI at t-1, t, t+1 (p. 6, j = 1), which in this sample are collinear with the event and are dropped (reported).
+   Year dummies. No weights (Figure 1 note names none; alt employment weights). Standard errors clustered by firm,
+   Stata's small-sample factor. Pooled post: outcome = mean of ln MFP at t..t+3 minus base, all four required
+   (pooled_require_all = on; alt: mean of those present); pooled pre: mean over h = -3, -2, both required.
+14. Conversion (fn 15): pct = 100 ln((G + delta) / G); G = mean and median DTF (national and global) over control
+   firm-years of the final sample; statistics weighted by the companion's eq. 8 weight w = SBS employees of the
+   country x industry x size class x year cell / ORBIS employees of the cell (classes 0-9, 10-19, 20-49, 50-249,
+   250+), computed on the full trimmed sample (stats_weight = w; alt w x employment). Weighted median = lower.
+
+TESTS THAT MUST FAIL (planted errors, run by test/run_tests.py)
+P1 wrong filter: treated firms' later years kept as controls. P2 wrong window: base = ln MFP at t instead of before t.
+P3 wrong merge key: name link without country (made-up homonyms in other countries). P4 wrong aggregation: frontier
+over all firms per sector-year (median of all, not of the top 5%). P5 wrong aggregation: labour share by firm-year,
+not averaged over time. Each must make at least one test fail; the clean code must pass all.
+Recovery tests: the made-up files carry a known effect set in the generator (not a number of the study); the pooled
+post estimate must lie within two standard errors of it, the pre estimate near zero; a placebo world (effect zero)
+must give an estimate within two standard errors of zero.
+Clock (date): Tue Dec 29 00:25:48 PST 2026
+
+ADDED AFTER THE FIRST RUNS ON MADE-UP FILES (nothing above was changed)
+- Generator fix: the first made-up files gave divisions 62 and 63 different inflation but one published price index
+  (J62_J63), a trend error that the chain cannot see. The generator now draws one index per published aggregate.
+- Tests changed after seeing them run: the link recall test is split into a pass/fail test (pairs whose harmonised
+  names agree) and an INFO line (all pairs: 6 of 360 made-up names with a letter dropped fall below the 0.75 cut);
+  a test of the LP-DiD sample was added, because P1 was absorbed by the AI lead and lag regressors (they stop being
+  collinear) and moved no estimate; a diagnostic line with pmd = 1 was added. Homonyms in the made-up files now share
+  the city name of the AI firm, so that the location check cannot hide a link without country.
+- The no-effect world fails the frozen two-s.e. rule for the pooled post estimate (0.0211, s.e. 0.0103). Kept as a
+  failure. Diagnostics after the result only: with pmd = 1 it gives 0.0062 (0.0114); in a world without selection
+  of AI firms on productivity it gave 0.012 (0.010).
+Clock (date): Tue Dec 29 00:46:17 PST 2026

@@ -1,0 +1,8 @@
+file	public address	date	sha256	note
+article-2024.pdf	https://doi.org/10.1016/j.jebo.2024.106762	2026-12-23	8245bdabee5c3202e164a48d4dad7e6e1e01684d6ccaf74a487c6061b0b14109	the article (CC BY 4.0), saved in the project lead's browser; its text copy is read by the parser test, not copied here
+article text	(text of the PDF above)	2026-12-23	ffc4530985946e4c5b03f1d2efd0e56e880486a39c2f20430f2992b7350da93c	text copy used for the parser test (Tables A.1 to A.4)
+d51.pdf	https://zenodo.org/records/6457973	2026-12-23	7fd44dbad93309eb2c797538e3af8108d0a58610f91588510273bd6a1074c63c	companion report D5.1 (Pompei and Venturini 2022)
+d51.txt	(text of the PDF above)	2026-12-23	af01d8ac53e511a81302790d9c40ad12409408378b17f04b6939b199e8e706df	text copy used for the parser test (Table A.1, robotics)
+ORBIS Europe (July 2021)	commercial, Moody's Bureau van Dijk	none	none	not obtained: licence needed
+OECD REGPAT (January 2021)	OECD, on request (form)	none	none	not obtained: request form
+Eurostat nama_10_a64, sbs_sc_ovw; OECD PPP	public	none	none	not fetched: useless without ORBIS; made-up copies in the same layout

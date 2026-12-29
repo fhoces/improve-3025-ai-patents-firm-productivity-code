@@ -1,0 +1,14 @@
+Made-up text in the layout of the companion report.
+Table A.1 List of CPC and IPC classes used to identify robots-related patent 
+applications 
+CPC 
+IPC 
+Y98R9/16 
+Y98R9/20 
+Y98R11/0005 
+Y98S30 
+Y98T1/02 
+Y98R009/16 
+Y98T001/02 
+The string matching approach 
+more text 1/2

@@ -1,0 +1,3 @@
+group	lnA_mean	lnA_median	dtf_n_mean	dtf_n_median	dtf_g_mean	dtf_g_median	firm_years
+control	0.132225	0.135931	0.812470	0.803823	0.938203	0.939913	5111
+treated	0.320322	0.285761	0.641389	0.617054	0.747996	0.787253	1434

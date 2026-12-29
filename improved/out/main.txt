@@ -1,0 +1,15 @@
+inputs: fake-a
+pooled post-treatment ATT: 0.269116 (s.e. 0.012162), obs 1760
+pooled pre-treatment:      0.000177 (s.e. 0.012257), obs 2737
+event time -2: 0.012860 (0.013259), obs 3081
+event time -1: -0.004156 (0.011076), obs 3634
+event time +1: 0.259482 (0.010006), obs 4167
+event time +2: 0.252251 (0.009701), obs 3607
+event time +3: 0.255319 (0.011561), obs 3073
+event time +4: 0.261892 (0.013023), obs 2526
+regressors dropped as collinear in the LP-DiD sample: AI_m1;AI;AI_p1
+footnote 15 conversion with dtf_n_mean = 0.8125: 28.61 percent
+footnote 15 conversion with dtf_n_median = 0.8038: 28.88 percent
+footnote 15 conversion with dtf_g_mean = 0.9382: 25.22 percent
+footnote 15 conversion with dtf_g_median = 0.9399: 25.18 percent
+sample: {"firm_years_read": 30375, "after_input_trim": 25553, "after_mfp_trim": 25041, "firms": 3320, "ai_codes": 60, "robot_codes": 5, "am_codes": 0, "linked_applicants": 354, "treated_linked": 229, "treated_matched": 186, "controls_matched": 672}

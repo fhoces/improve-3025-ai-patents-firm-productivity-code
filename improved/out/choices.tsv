@@ -1,0 +1,41 @@
+switch	value	place
+am_list_file	"""am_cpc.txt"""	A p. 7-8 (list not printed)
+link_file	null	C App. A
+rejected_pairs_file	"""rejected_pairs.tsv"""	C App. A (manual check)
+ai_cpc_match	"""exact"""	A Tables A.1-A.4
+robot_code_match	"""prefix"""	C Table A.1
+ai_year_field	"""app_year"""	A p. 8
+treated_window	[2011, 2019]	A p. 8
+legal_forms_and_stopwords	"[""GMBH"", ""AG"", ""KG"", ""CO"", ""SPA"", ""SRL"", ""SA"", ""SAS"", ""SARL"", ""BV"", ""NV"", ""OY"", ""OYJ"", ""AB"", ""AS"", ""APS"", ""LTD"", ""LIMITED"", ""PLC"", ""INC"", ""CORP"", ""LLC"", ""SL"", ""SE"", ""KFT"", ""SRO"", ""SP"", ""ZOO"", ""LDA"", ""COMPANY"", ""SOCIETY"", ""ORGANISATION"", ""ORGANIZATION"", ""THE"", ""UND"", ""ET"", ""DE""]"	C App. A (examples only)
+fuzzy_threshold	0.75	C App. A
+location_filter	true	C App. A
+deflate_va_item	"""B1G"""	A p. 8
+deflate_k_item	"""P51G"""	A p. 8
+deflator_unit	"""PD15_EUR"""	A p. 8
+ppp_year	2015	A p. 8
+capital	"""pim"""	A p. 8; C p. 16
+trim_input_pct	[0.5, 99.5]	A p. 8
+trim_mfp_pct	[1.0, 99.0]	A p. 8
+trim_group	"""pooled"""	not stated
+trim_unit	"""firm-year"""	A p. 8 ('companies')
+trim_growth	false	C fn 9
+frontier_pct	95	A p. 8
+frontier_level	"""median_top"""	C fn 9
+age_plus_one	true	not stated
+psm_mfp_lag	0	A p. 5
+psm_neighbours	10	A p. 5
+psm_replacement	true	not stated
+psm_seed	1	not stated
+keep_unmatched_treated	false	not stated
+label_shift	1	A Table A.8
+post_horizons	[0, 1, 2, 3]	A Fig. 1
+pre_horizons	[-3, -2]	A Table A.8
+pmd	"""max"""	A p. 6 text vs Eq. 3
+control_group	"""never"""	A p. 6
+dtf_control	"""national"""	A Fig. 1 note (which gap not stated)
+treat_leads_lags	true	A Eq. 3, Fig. 1 note
+lp_weights	"""none"""	A Fig. 1 note (none named)
+pooled_require_all	true	not stated
+sbs_size_classes	"[[0, 9, ""0-9""], [10, 19, ""10-19""], [20, 49, ""20-49""], [50, 249, ""50-249""], [250, 1000000000000.0, ""GE250""]]"	C eq. 8, fn 10
+sbs_indicator	"""V16110"""	C eq. 8
+stats_weight	"""w"""	A Table 1 note; C eq. 8

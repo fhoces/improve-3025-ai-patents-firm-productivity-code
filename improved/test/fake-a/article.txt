@@ -1,0 +1,217 @@
+Made-up text in the layout of the article's appendix.
+Table A.1
+AI-related CPC classes.
+Source: made up.
+#
+CPC class
+Sector
+1
+A61B11/48
+Vehicles, Analytics, Hardware
+2
+A61B15/60
+Vehicles, Analytics, Hardware
+3
+A61B21/63
+Vehicles, Analytics, Hardware
+4
+A61B25/47
+Vehicles, Analytics, Hardware
+5
+A61B27/24
+Vehicles, Analytics, Hardware
+6
+A61B27/81
+Vehicles, Analytics, Hardware
+7
+A61B4/78
+Vehicles, Analytics, Hardware
+8
+A61B5/84
+Vehicles, Analytics, Hardware
+9
+A61B7/05
+Vehicles, Analytics, Hardware
+10
+A61B8/98
+Vehicles, Analytics, Hardware
+11
+B61L11/23
+Vehicles, Analytics, Hardware
+12
+B61L14/49
+Vehicles, Analytics, Hardware
+13
+B61L18/44
+Vehicles, Analytics, Hardware
+14
+B61L2/14
+Vehicles, Analytics, Hardware
+15
+B61L2/17
+Vehicles, Analytics, Hardware
+Journal page
+16
+Table A.2
+AI-related CPC classes.
+Source: made up.
+#
+CPC class
+Sector
+1
+B61L26/09
+Vehicles, Analytics, Hardware
+2
+B61L29/46
+Vehicles, Analytics, Hardware
+3
+G05B10/27
+Vehicles, Analytics, Hardware
+4
+G05B12/56
+Vehicles, Analytics, Hardware
+5
+G05B26/95
+Vehicles, Analytics, Hardware
+6
+G05B7/23
+Vehicles, Analytics, Hardware
+7
+G05B9/86
+Vehicles, Analytics, Hardware
+8
+G06F12/80
+Vehicles, Analytics, Hardware
+9
+G06F15/37
+Vehicles, Analytics, Hardware
+10
+G06F15/93
+Vehicles, Analytics, Hardware
+11
+G06F17/19
+Vehicles, Analytics, Hardware
+12
+G06F28/87
+Vehicles, Analytics, Hardware
+13
+G06F29/01
+Vehicles, Analytics, Hardware
+14
+G06N11/97
+Vehicles, Analytics, Hardware
+15
+G06N12/81
+Vehicles, Analytics, Hardware
+Journal page
+17
+Table A.3
+AI-related CPC classes.
+Source: made up.
+#
+CPC class
+Sector
+1
+G06N12/95
+Vehicles, Analytics, Hardware
+2
+G06N14/80
+Vehicles, Analytics, Hardware
+3
+G06N18/82
+Vehicles, Analytics, Hardware
+4
+G06N20/38
+Vehicles, Analytics, Hardware
+5
+G06N22/46
+Vehicles, Analytics, Hardware
+6
+G06N6/95
+Vehicles, Analytics, Hardware
+7
+G06N8/53
+Vehicles, Analytics, Hardware
+8
+G06T1/29
+Vehicles, Analytics, Hardware
+9
+G06T10/22
+Vehicles, Analytics, Hardware
+10
+G06T13/50
+Vehicles, Analytics, Hardware
+11
+G06T16/13
+Vehicles, Analytics, Hardware
+12
+G06T16/66
+Vehicles, Analytics, Hardware
+13
+G06T17/50
+Vehicles, Analytics, Hardware
+14
+G06T17/56
+Vehicles, Analytics, Hardware
+15
+G06T18/10
+Vehicles, Analytics, Hardware
+Journal page
+18
+Table A.4
+AI-related CPC classes.
+Source: made up.
+#
+CPC class
+Sector
+1
+G06T19/33
+Vehicles, Analytics, Hardware
+2
+G06T26/19
+Vehicles, Analytics, Hardware
+3
+G06T4/04
+Vehicles, Analytics, Hardware
+4
+G06T5/52
+Vehicles, Analytics, Hardware
+5
+G10L1/49
+Vehicles, Analytics, Hardware
+6
+G10L12/58
+Vehicles, Analytics, Hardware
+7
+G10L14/21
+Vehicles, Analytics, Hardware
+8
+G10L17/27
+Vehicles, Analytics, Hardware
+9
+G10L17/76
+Vehicles, Analytics, Hardware
+10
+G10L18/89
+Vehicles, Analytics, Hardware
+11
+G10L19/67
+Vehicles, Analytics, Hardware
+12
+G10L20/35
+Vehicles, Analytics, Hardware
+13
+G10L24/78
+Vehicles, Analytics, Hardware
+14
+G10L5/55
+Vehicles, Analytics, Hardware
+15
+G10L7/00
+Vehicles, Analytics, Hardware
+Journal page
+19
+Table A.5
+Distribution by country
+DE
+12/24
