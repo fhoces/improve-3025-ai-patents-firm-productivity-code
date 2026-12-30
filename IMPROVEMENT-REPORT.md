@@ -5,8 +5,8 @@
 | Study | Productivity performance, distance to frontier and AI innovation: Firm-level evidence from Europe |
 | Authors | Larissa da Silva Marioni, Ana Rincon-Aznar and Francesco Venturini, 2024 |
 | Version used | Journal of Economic Behavior and Organization 228 (2024) 106762, https://doi.org/10.1016/j.jebo.2024.106762 (CC BY 4.0) |
-| Census score before | 3 of 7: method described in detail, in the article and in an earlier report by one of its authors; no code or data published: the authors state that they do not have permission to share the data |
-| Census score after | 4 of 7: code for every step from the firm and patent records to the estimate behind Figure 1, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail, in the article and in an earlier report by one of its authors; no code or data published: the authors state that they do not have permission to share the data |
+| Census score after | 3 of 6: code for every step from the firm and patent records to the estimate behind Figure 1, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 8.12 dollars at API list prices: 4.88 for the searches, the code and its checks and 3.24 for the second check and this repository |
